@@ -4,8 +4,9 @@ from xml.etree import ElementTree
 from pathlib import Path
 from enum import StrEnum
 
-
-FILE_EXTENSIONS = ".xprt", ".xml",
+import tasks
+from models import ReadInput
+from constants import FILE_EXTENSIONS
 
 
 class Language(StrEnum):
@@ -49,7 +50,7 @@ def read_input(input: Path) -> dict[Path, ElementTree.ElementTree]:
     contents = {}
     for extension in FILE_EXTENSIONS:
         for item in input.rglob(pattern=f"*{extension}"):
-            contents[item] = ElementTree.parse(item)
+            contents = tasks.read_input.delay(ReadInput(item, contents))
     return contents
 
 
